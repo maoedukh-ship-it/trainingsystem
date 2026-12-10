@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ETMS Portal (Vercel Frontend)</title>
+  <style>
+    :root { --navy: #0B192E; --blue: #0057E7; --bg: #F5F7FA; --border: #E2E8F0; --text: #1E293B; --muted: #64748B; --danger: #DC2626; --success: #15803D; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); }
+    .container { max-width: 960px; margin: 32px auto; padding: 0 16px; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(11,25,46,0.08); }
+    h1, h2 { margin: 0 0 12px; color: var(--navy); }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; }
+    .btn { padding: 9px 16px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; background: var(--blue); color: #fff; }
+    .btn-secondary { background: #E2E8F0; color: var(--navy); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .status { font-size: 13px; margin-top: 10px; font-weight: 600; }
+    .ok { color: var(--success); }
+    .err { color: var(--danger); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #F8FAFC; color: var(--navy); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>ETMS Portal</h1>
+      <div id="apiStatus" class="status">Checking Apps Script API connection...</div>
+    </div>
+
+    <div id="loginCard" class="card">
+      <h2>Sign In</h2>
+      <form id="loginForm">
+        <div class="row">
+          <div><label for="username">Username</label><input id="username" type="text" required placeholder="Admin"></div>
+          <div><label for="password">Password</label><input id="password" type="password" required placeholder="Password"></div>
+        </div>
+        <button type="submit" class="btn" id="loginBtn">Sign In</button>
+        <div id="loginMsg" class="status"></div>
+      </form>
+    </div>
+
+    <div id="appArea" class="hidden">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div><strong id="userBadge">Signed in</strong></div>
+        <button type="button" class="btn btn-secondary" id="logoutBtn">Logout</button>
+      </div>
+
+      <div class="card">
+        <h2>Employee Directory Search</h2>
+        <div class="row">
+          <div><label for="searchInput">Search ID or Name</label><input id="searchInput" type="text" placeholder="e.g. 10803"></div>
+          <div style="display:flex;align-items:flex-end;"><button type="button" class="btn" id="searchBtn">Search</button></div>
+        </div>
+        <table>
+          <thead><tr><th>ID</th><th>Name</th><th>Position</th><th>Department</th><th>Location</th><th>Status</th></tr></thead>
+          <tbody id="dirBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Quick Attendance Insert</h2>
+        <form id="attForm">
+          <div class="row">
+            <div><label for="attEmpId">Employee ID *</label><input id="attEmpId" type="text" required placeholder="10803"></div>
+            <div><label for="attTopic">Training Topic *</label><input id="attTopic" type="text" required placeholder="Company Overview"></div>
+            <div><label for="attDate">Training Date *</label><input id="attDate" type="date" required></div>
+            <div><label for="attBatch">Batch *</label><input id="attBatch" type="text" required placeholder="B005"></div>
+            <div><label for="attTrainer">Trainer *</label><input id="attTrainer" type="text" required placeholder="Chanthen Pin"></div>
+            <div><label for="attFrom">From Time *</label><input id="attFrom" type="time" required value="08:00"></div>
+            <div><label for="attTo">To Time *</label><input id="attTo" type="time" required value="09:00"></div>
+            <div>
+              <label for="attStatus">Status *</label>
+              <select id="attStatus">
+                <option value="Completed">Completed</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Absent">Absent</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn" id="attSubmitBtn">Submit Attendance</button>
+          <div id="attMsg" class="status"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
